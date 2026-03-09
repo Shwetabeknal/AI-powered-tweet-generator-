@@ -16,7 +16,7 @@ class TweetController:
         self.prompt_helper = PromptHelper()
         self.parser = TweetParser()
         self.api_key = os.getenv('OPENROUTER_API_KEY', '')
-        self.model = os.getenv('OPENROUTER_MODEL', 'mixtral-8x7b-32768')
+        self.model = os.getenv('OPENROUTER_MODEL', 'gpt-3.5-turbo')
         self.campaigns = {}
         self.campaign_counter = 0
         print("✅ TweetController initialized (no database)")
@@ -81,7 +81,7 @@ class TweetController:
             }
 
             payload = {
-                "model": "mixtral-8x7b-32768",
+                "model": "gpt-3.5-turbo",
                 "messages": [
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt}
@@ -90,12 +90,12 @@ class TweetController:
                 "max_tokens": 150
             }
 
-            print(f"Making request to: https://api.groq.com/openai/v1/chat/completions")
+            print(f"Making request to: https://api.openai.com/v1/chat/completions")
             print(f"Headers: {headers}")
             print(f"Payload: {payload}")
 
             response = requests.post(
-                "https://api.groq.com/openai/v1/chat/completions",
+                "https://api.openai.com/v1/chat/completions",
                 headers=headers,
                 json=payload,
                 timeout=60
