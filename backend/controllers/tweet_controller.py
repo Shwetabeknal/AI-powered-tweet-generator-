@@ -16,7 +16,7 @@ class TweetController:
         self.prompt_helper = PromptHelper()
         self.parser = TweetParser()
         self.api_key = os.getenv('OPENROUTER_API_KEY', '')
-        self.model = os.getenv('OPENROUTER_MODEL', 'openai/gpt-4-turbo')
+        self.model = os.getenv('OPENROUTER_MODEL', 'grok-beta')
         self.campaigns = {}
         self.campaign_counter = 0
         print("✅ TweetController initialized (no database)")
@@ -72,17 +72,15 @@ class TweetController:
                 print("No API key found!")
                 return {"error": "API key not configured"}
             
-            print(f"Calling OpenRouter API with model: {self.model}")
+            print(f"Calling Grok API with model: {self.model}")
             
             headers = {
                 "Authorization": f"Bearer {self.api_key}",
-                "Content-Type": "application/json",
-                "HTTP-Referer": "http://localhost:8888",
-                "X-Title": "AI Tweet Generator"
+                "Content-Type": "application/json"
             }
 
             payload = {
-                "model": self.model,
+                "model": "grok-beta",
                 "messages": [
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt}
@@ -92,7 +90,7 @@ class TweetController:
             }
 
             response = requests.post(
-                "https://openrouter.ai/api/v1/chat/completions",
+                "https://api.x.ai/v1/chat/completions",
                 headers=headers,
                 json=payload,
                 timeout=60
