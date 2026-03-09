@@ -16,7 +16,7 @@ class TweetController:
         self.prompt_helper = PromptHelper()
         self.parser = TweetParser()
         self.api_key = os.getenv('OPENROUTER_API_KEY', '')
-        self.model = os.getenv('OPENROUTER_MODEL', 'grok-beta')
+        self.model = os.getenv('OPENROUTER_MODEL', 'mixtral-8x7b-32768')
         self.campaigns = {}
         self.campaign_counter = 0
         print("✅ TweetController initialized (no database)")
@@ -72,6 +72,7 @@ class TweetController:
                 print("No API key found!")
                 return {"error": "API key not configured"}
             
+            print(f"Using API key: {self.api_key[:10]}...")
             print(f"Calling Grok API with model: {self.model}")
             
             headers = {
@@ -80,7 +81,7 @@ class TweetController:
             }
 
             payload = {
-                "model": "grok-beta",
+                "model": "mixtral-8x7b-32768",
                 "messages": [
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt}
@@ -89,14 +90,20 @@ class TweetController:
                 "max_tokens": 150
             }
 
+            print(f"Making request to: https://api.groq.com/openai/v1/chat/completions")
+            print(f"Headers: {headers}")
+            print(f"Payload: {payload}")
+
             response = requests.post(
-                "https://api.x.ai/v1/chat/completions",
+                "https://api.groq.com/openai/v1/chat/completions",
                 headers=headers,
                 json=payload,
                 timeout=60
             )
 
             print(f"API Response Status: {response.status_code}")
+            print(f"Response Headers: {dict(response.headers)}")
+            print(f"Response Text: {response.text[:500]}")
 
             if response.status_code == 200:
                 return response.json()
