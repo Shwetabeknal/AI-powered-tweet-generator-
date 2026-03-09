@@ -15,7 +15,7 @@ class TweetController:
     def __init__(self):
         self.prompt_helper = PromptHelper()
         self.parser = TweetParser()
-        self.api_key = os.getenv('OPENROUTER_API_KEY', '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')
+        self.api_key = os.getenv('OPENROUTER_API_KEY', '')
         self.model = os.getenv('OPENROUTER_MODEL', 'openai/gpt-4-turbo')
         self.campaigns = {}
         self.campaign_counter = 0
